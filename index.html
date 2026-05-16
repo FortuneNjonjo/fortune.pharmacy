@@ -1,0 +1,154 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pharmacy System</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>PharmaSys</h2>
+
+  <ul>
+    <li onclick="showPage('dashboard')">Dashboard</li>
+    <li onclick="showPage('inventory')">Inventory</li>
+    <li onclick="showPage('sales')">Sales</li>
+    <li onclick="showPage('patients')">Patients</li>
+    <li onclick="showPage('reports')">Reports</li>
+  </ul>
+</div>
+
+<div class="main">
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="page active">
+    <h1>Dashboard</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Sales</h3>
+        <p>$1 000</p>
+      </div>
+
+      <div class="card">
+        <h3>Medicines</h3>
+        <p id="medicineCount">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Patients</h3>
+        <p id="patientCount">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Low Stock</h3>
+        <p id="lowStock">0</p>
+      </div>
+    </div>
+
+    <canvas id="salesChart"></canvas>
+  </section>
+
+  <!-- INVENTORY -->
+  <section id="inventory" class="page">
+    <h1>Inventory</h1>
+
+    <div class="form">
+      <input type="text" id="medName" placeholder="Medicine Name">
+      <input type="number" id="medPrice" placeholder="Price">
+      <input type="number" id="medQty" placeholder="Quantity">
+      <input type="date" id="medExpiry">
+
+      <button onclick="addMedicine()">Add Medicine</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Expiry</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="medicineTable"></tbody>
+    </table>
+  </section>
+
+  <!-- SALES -->
+  <section id="sales" class="page">
+    <h1>Sales / POS</h1>
+
+    <div class="form">
+      <input type="text" id="saleMedicine" placeholder="Medicine Name">
+      <input type="number" id="saleQty" placeholder="Quantity">
+
+      <button onclick="addSale()">Add Sale</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Quantity</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+
+      <tbody id="salesTable"></tbody>
+    </table>
+
+    <h2>Total: $<span id="grandTotal">0</span></h2>
+  </section>
+
+  <!-- PATIENTS -->
+  <section id="patients" class="page">
+    <h1>Patients</h1>
+
+    <div class="form">
+      <input type="text" id="patientName" placeholder="Patient Name">
+      <input type="text" id="patientPhone" placeholder="Phone">
+
+      <button onclick="addPatient()">Add Patient</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+
+      <tbody id="patientTable"></tbody>
+    </table>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="reports" class="page">
+    <h1>Reports</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Monthly Revenue</h3>
+        <p>$100</p>
+      </div>
+
+      <div class="card">
+        <h3>Best Seller</h3>
+        <p>Paracetamol</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
